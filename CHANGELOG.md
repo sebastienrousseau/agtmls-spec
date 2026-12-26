@@ -10,6 +10,20 @@ never reused, including after withdrawal.
 
 ## [Unreleased]
 
+## [0.0.36] - 2026-12-26
+
+**In lockstep with the AgtMLS family.** Advances `agtmls-spec` to `0.0.36`.
+
+### Added
+
+- Spec 4.13 binary file detection and skipping for text security rules (P0.4).
+- Spec 4.14 instruction-file and gate-loosening drift rules `AGT-DRIFT-001`
+  through `AGT-DRIFT-006` (P1.26, P1.28).
+- Unicode 16.0.0 emoji base widening for `AGT-STEG-001` with differential
+  conformance vectors (P0.3).
+- OpenSSF Scorecard workflow (`egress-policy: block`) and family plan link in
+  `README.md` (P0.2, P0.8).
+
 ## [0.0.35] - 2026-11-17
 
 **In lockstep with the AgtMLS family.** From this release every member of
