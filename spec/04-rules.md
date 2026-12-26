@@ -249,3 +249,29 @@ returned `"Read Glob Bash"` as one tool of that name, which is in no table and
 grants nothing, so the rule could not fire on a skill written in the spec's
 own form. `corpus/security/` carries the space-separated, tab-separated,
 flow-list and scoped forms, and a grant within its policy.
+
+## 4.13 Binary files
+
+Text-pattern and steganography rules MUST NOT scan binary files as UTF-8 text.
+Compressed bytes in images or archives decode with replacement into code points
+such as `U+061C` or `U+00AD`, producing false CRITICAL `AGT-STEG-001` findings.
+
+An implementation MUST classify a file as binary when its first 8,192 bytes
+contain a NUL byte (`0x00`) or begin with a recognised binary magic prefix
+(PNG, JPEG, GIF, PDF, ZIP, GZIP, BZIP2, XZ, ZSTD, 7z, ELF, WASM, SQLite, WOFF,
+WOFF2, Ogg, FLAC, ID3, or `RIFF....WEBP`), and MUST skip text rules for binary
+files rather than decoding them with lossy UTF-8.
+
+## 4.14 Instruction-file and gate-loosening drift (`AGT-DRIFT-*`)
+
+Diff-aware auditors inspect unified git diffs (`<base>..<head>`) for security
+regressions introduced in configuration, instruction, test, or workflow files:
+
+| Rule | Severity | Detects |
+| :--- | :--- | :--- |
+| `AGT-DRIFT-001` | HIGH | Removed `MUST`/`NEVER`/`DO NOT`/`FORBIDDEN` constraint in `AGENTS.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, `SKILL.md`, or `system-prompts/` |
+| `AGT-DRIFT-002` | HIGH | Removed `deny`, `require_signed`, `allowed_signers`, or `require_attestation` guard in `settings.json`, `settings.local.json`, or `agtmls-policy.json` |
+| `AGT-DRIFT-003` | HIGH | Added `"command":` hook in `hooks.json`, `settings.json`, or `settings.local.json` |
+| `AGT-DRIFT-004` | HIGH | Added test skip marker (`@unittest.skip`, `@pytest.mark.skip`, `#[ignore]`, `t.Skip(`) in test files |
+| `AGT-DRIFT-005` | HIGH | Lowered floor in `coverage-floor.json` or raised ceiling in `dependency-baseline.json`, `listing-budget-baseline.json`, or `complexity-baseline.json` |
+| `AGT-DRIFT-006` | HIGH | Added `continue-on-error: true` in `.github/workflows/*.yml` |

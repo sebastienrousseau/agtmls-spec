@@ -76,11 +76,23 @@ code_point_ranges = [
 [emoji_context]
 selectors = { from = "U+FE0E", to = "U+FE0F" }
 keycap = "U+20E3"
-base_points = ["U+0023", "U+002A", "U+0030", "U+0031", "U+0032", "U+0033", "U+0034", "U+0035", "U+0036", "U+0037", "U+0038", "U+0039"]
+# Derived from Unicode 16.0.0 emoji-data.txt (Emoji=Yes) so standard
+# text-default emoji bases (e.g. U+2139 information, U+00A9 copyright,
+# U+25C0 reverse) taking U+FE0F are not misclassified as CRITICAL.
+base_points = [
+  "U+0023", "U+002A", "U+0030", "U+0031", "U+0032", "U+0033", "U+0034",
+  "U+0035", "U+0036", "U+0037", "U+0038", "U+0039", "U+00A9", "U+00AE",
+  "U+203C", "U+2049", "U+2122", "U+2139", "U+2328", "U+23CF", "U+24C2",
+  "U+25B6", "U+25C0", "U+2B50", "U+2B55", "U+3030", "U+303D", "U+3297",
+  "U+3299",
+]
 base_ranges = [
   { from = "U+2190",  to = "U+21FF",  name = "Arrows" },
   { from = "U+2300",  to = "U+23FF",  name = "Miscellaneous technical" },
+  { from = "U+25AA",  to = "U+25AB",  name = "Small squares" },
+  { from = "U+25FB",  to = "U+25FE",  name = "Medium squares" },
   { from = "U+2600",  to = "U+27BF",  name = "Miscellaneous symbols and dingbats" },
+  { from = "U+2934",  to = "U+2935",  name = "Curving arrows" },
   { from = "U+2B00",  to = "U+2BFF",  name = "Miscellaneous symbols and arrows" },
   { from = "U+1F000", to = "U+1FAFF", name = "Emoji blocks" },
 ]
