@@ -39,6 +39,8 @@ jobs:
             static.crates.io:443
             cloudfront-static.crates.io:443
             sh.rustup.rs:443
+            pypi.org:443
+            files.pythonhosted.org:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -94,6 +96,8 @@ jobs:
             static.crates.io:443
             cloudfront-static.crates.io:443
             sh.rustup.rs:443
+            pypi.org:443
+            files.pythonhosted.org:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -131,6 +135,8 @@ jobs:
             static.crates.io:443
             cloudfront-static.crates.io:443
             sh.rustup.rs:443
+            pypi.org:443
+            files.pythonhosted.org:443
       - name: Every leg of the matrix passed
         env:
           RESULT: ${{ needs.corpus-integrity.result }}
@@ -157,6 +163,8 @@ jobs:
             static.crates.io:443
             cloudfront-static.crates.io:443
             sh.rustup.rs:443
+            pypi.org:443
+            files.pythonhosted.org:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
